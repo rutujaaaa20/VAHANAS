@@ -1,13 +1,14 @@
 import { useState } from "react";
 import {
   ScrollView,
-  View,
   Text,
   StyleSheet,
-  TouchableOpacity,
   Alert,
 } from "react-native";
-import { router } from "expo-router";
+import {
+  router,
+  useLocalSearchParams,
+} from "expo-router";
 
 import InputField from "@/components/ui/InputField";
 import PrimaryButton from "@/components/ui/PrimaryButton";
@@ -15,51 +16,65 @@ import { Colors } from "@/constants/colors";
 import { registerUser } from "@/services/authService";
 
 export default function RegisterScreen() {
+  const { role } = useLocalSearchParams<{
+    role: string;
+  }>();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [role, setRole] = useState("passenger");
 
   const handleRegister = async () => {
-    if (!name || !email || !password || !confirmPassword) {
-      Alert.alert("Error", "Please fill all fields.");
-      return;
-    }
+  if (!role) {
+    Alert.alert("Error", "Please select a role first.");
+    router.replace("/");
+    return;
+  }
 
-    if (password !== confirmPassword) {
-      Alert.alert("Error", "Passwords do not match.");
-      return;
-    }
+  if (!name || !email || !password || !confirmPassword) {
+    Alert.alert("Error", "Please fill all fields.");
+    return;
+  }
 
-    if (password.length < 6) {
-      Alert.alert(
-        "Error",
-        "Password must be at least 6 characters."
-      );
-      return;
-    }
+  if (password !== confirmPassword) {
+    Alert.alert("Error", "Passwords do not match.");
+    return;
+  }
 
-    try {
-      await registerUser(name, email, password, role);
+  if (password.length < 6) {
+    Alert.alert(
+      "Error",
+      "Password must be at least 6 characters."
+    );
+    return;
+  }
 
-      Alert.alert(
-        "Success",
-        "Registration successful!",
-        [
-          {
-            text: "OK",
-            onPress: () => router.replace("/auth/login"),
-          },
-        ]
-      );
-    } catch (error: any) {
-      Alert.alert(
-        "Registration Failed",
-        error.message || "Something went wrong."
-      );
-    }
-  };
+  try {
+    await registerUser(
+      name,
+      email,
+      password,
+      role as string
+    );
+
+    Alert.alert(
+      "Success",
+      "Registration successful!",
+      [
+        {
+          text: "OK",
+          onPress: () => router.replace("/auth/login"),
+        },
+      ]
+    );
+  } catch (error: any) {
+    Alert.alert(
+      "Registration Failed",
+      error.message || "Something went wrong."
+    );
+  }
+};
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
@@ -93,56 +108,17 @@ export default function RegisterScreen() {
         onChangeText={setConfirmPassword}
       />
 
-      <Text style={styles.roleLabel}>Select Role</Text>
-
-      <View style={styles.roleContainer}>
-        <TouchableOpacity
-          style={[
-            styles.roleButton,
-            role === "passenger" && styles.selectedRole,
-          ]}
-          onPress={() => setRole("passenger")}
-        >
-          <Text
-            style={[
-              styles.roleText,
-              role === "passenger" && styles.selectedRoleText,
-            ]}
-          >
-            Passenger
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[
-            styles.roleButton,
-            role === "driver" && styles.selectedRole,
-          ]}
-          onPress={() => setRole("driver")}
-        >
-          <Text
-            style={[
-              styles.roleText,
-              role === "driver" && styles.selectedRoleText,
-            ]}
-          >
-            Driver
-          </Text>
-        </TouchableOpacity>
-      </View>
-
       <PrimaryButton
         title="Register"
         onPress={handleRegister}
       />
 
-      <TouchableOpacity
+      <Text
+        style={styles.loginText}
         onPress={() => router.replace("/auth/login")}
       >
-        <Text style={styles.loginText}>
-          Already have an account? Login
-        </Text>
-      </TouchableOpacity>
+        Already have an account? Login
+      </Text>
     </ScrollView>
   );
 }
@@ -167,41 +143,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     color: Colors.primary,
     marginBottom: 30,
-  },
-
-  roleLabel: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 10,
-    color: Colors.primary,
-  },
-
-  roleContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 25,
-  },
-
-  roleButton: {
-    flex: 1,
-    padding: 15,
-    backgroundColor: "#E5E7EB",
-    borderRadius: 12,
-    alignItems: "center",
-    marginHorizontal: 5,
-  },
-
-  selectedRole: {
-    backgroundColor: Colors.primary,
-  },
-
-  roleText: {
-    color: "#111827",
-    fontWeight: "600",
-  },
-
-  selectedRoleText: {
-    color: "#FFFFFF",
   },
 
   loginText: {

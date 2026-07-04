@@ -1,18 +1,35 @@
 import React, { useState } from "react";
-import { ScrollView, Text, StyleSheet } from "react-native";
+import {
+  ScrollView,
+  Text,
+  StyleSheet,
+  Alert,
+} from "react-native";
+import { router } from "expo-router";
 
 import InputField from "@/components/ui/InputField";
 import InfoCard from "@/components/ui/InfoCard";
 import PrimaryButton from "@/components/ui/PrimaryButton";
+import { logoutUser } from "@/services/authService";
 
 export default function PassengerHome() {
   const [searchBus, setSearchBus] = useState("");
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      router.replace("/auth/login");
+    } catch (error: any) {
+      Alert.alert("Logout Failed", error.message);
+    }
+  };
 
   return (
     <ScrollView style={styles.container}>
       <Text style={styles.heading}>Welcome Passenger 👋</Text>
 
       <Text style={styles.label}>Search Bus</Text>
+
       <InputField
         placeholder="Enter bus number..."
         value={searchBus}
@@ -46,7 +63,7 @@ export default function PassengerHome() {
       <PrimaryButton
         title="Logout"
         color="#EF4444"
-        onPress={() => console.log("Logout")}
+        onPress={handleLogout}
       />
     </ScrollView>
   );
@@ -58,6 +75,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#F8FAFC",
     padding: 20,
   },
+
   heading: {
     fontSize: 28,
     fontWeight: "bold",
@@ -65,11 +83,13 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     color: "#0F172A",
   },
+
   label: {
     fontSize: 16,
     fontWeight: "600",
     marginBottom: 8,
   },
+
   subHeading: {
     fontSize: 20,
     fontWeight: "bold",

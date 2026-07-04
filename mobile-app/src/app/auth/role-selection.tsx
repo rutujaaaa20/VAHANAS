@@ -19,21 +19,35 @@ export default function RoleSelection() {
       <RoleCard
         emoji="🧍"
         title="Passenger"
-        description="Track buses in real time"
-        onPress={() => router.push("/auth/login")}
+        description="Register to track buses in real time"
+        onPress={() =>
+          router.push({
+            pathname: "/auth/register",
+            params: {
+              role: "passenger",
+            },
+          })
+        }
       />
 
       <RoleCard
         emoji="🚌"
         title="Driver"
-        description="Share your live location"
-        onPress={() => router.push("/auth/login")}
+        description="Register and wait for admin approval"
+        onPress={() =>
+          router.push({
+            pathname: "/auth/register",
+            params: {
+              role: "driver",
+            },
+          })
+        }
       />
 
       <RoleCard
         emoji="⚙️"
         title="Administrator"
-        description="Manage buses and drivers"
+        description="Login with an authorized administrator account"
         onPress={() => router.push("/auth/login")}
       />
     </ScrollView>
