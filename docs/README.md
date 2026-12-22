@@ -104,3 +104,76 @@ Vahanas uses React and TypeScript for the frontend, Firebase for backend service
      |
      v
 Transportation Data
+```
+🚀 Technology Stack
+Frontend
+- React 18 – Component-based user interface development.
+- TypeScript – Type-safe JavaScript development.
+- Tailwind CSS – Utility-first CSS framework.
+- Vite – Frontend development and build tool.
+Backend and Database
+- Firebase – Backend infrastructure and application services.
+- Cloud Firestore – Database for application data.
+- Firebase Authentication – User authentication and account management.
+APIs and Location Services
+- Google Maps API – Map integration and route visualization.
+- Geolocation API – Access geographical location information.
+📂 Project Structure
+vahanas/
+│
+├── Images/
+│   ├── Home_page.jpeg
+│   ├── Register_page.jpeg
+│   ├── Role_Selection.jpeg
+│   ├── Driver_Dashboard.jpeg
+│   └── Passenger_Dashboard.jpeg
+│
+├── frontend/
+├── backend/
+│
+└── README.md
+
+⚙️ Installation and Setup
+Prerequisites
+Make sure the following tools are installed:
+- Node.js
+- npm
+- Git
+1. Clone the Repository
+git clone https://github.com/rutujaaaa20/vahanas.git
+
+2. Navigate to the Project Directory
+cd vahanas
+
+3. Install Dependencies
+npm install
+
+4. Start the Development Server
+npm run dev
+
+Open the local URL displayed in your terminal to access the application.
+Note: Configure the required Firebase and Google Maps API credentials before using features that depend on these services. Run the npm commands from the directory containing the relevant package.json.
+
+🔮 Future Enhancements
+- 📱 Dedicated Driver Mobile Application.
+- 📲 QR-Based Attendance Management.
+- 👨‍👩‍👧 Parent Bus Tracking.
+- 🤖 AI-Based Route Optimization.
+- 🚨 Emergency Alert System.
+- ⏱️ Intelligent ETA Prediction.
+- ☁️ Enhanced Cloud Infrastructure.
+🎯 Project Objective
+The primary objective of Vahanas is to modernize institutional transportation by providing a centralized platform for bus tracking, route management, and passenger information.
+
+By integrating modern web technologies with location-based services, Vahanas aims to improve transportation visibility, accessibility, and operational efficiency.
+⭐ Support
+If you find this project useful or interesting, consider giving the repository a ⭐ on GitHub!
+<p align="center">
+  <strong>Vahanas – Making Transportation Smarter, Safer, and More Connected. 🚌</strong>
+</p>
+```Important before pushing
+1. Keep the Images folder in the same directory as README.md.
+2. Ensure all five image filenames match exactly, including uppercase letters.
+3. Verify that package.json exists in the directory where you run npm install.
+4. Check the README preview on GitHub before committing.
+This version uses valid Markdown and HTML supported by GitHub.
