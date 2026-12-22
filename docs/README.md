@@ -28,7 +28,7 @@ Students and staff can access transportation information and monitor buses, whil
 ### 🏠 Home Page
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Home_page.jpeg" alt="Vahanas Home Page" width="600">
+  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Home_page.jpeg" alt="Vahanas Home Page" width="400">
 </p>
 
 ---
@@ -36,7 +36,7 @@ Students and staff can access transportation information and monitor buses, whil
 ### 👥 Role Selection
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Role_Selection.jpeg" alt="Role Selection Page" width="600">
+  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Role_Selection.jpeg" alt="Role Selection Page" width="400">
 </p>
 
 ---
@@ -44,7 +44,7 @@ Students and staff can access transportation information and monitor buses, whil
 ### 📝 Registration Page
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Register_page.jpeg" alt="Registration Page" width="600">
+  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Register_page.jpeg" alt="Registration Page" width="400">
 </p>
 
 ---
@@ -52,7 +52,7 @@ Students and staff can access transportation information and monitor buses, whil
 ### 🚌 Driver Dashboard
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Driver_Dashboard.jpeg" alt="Driver Dashboard" width="600">
+  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Driver_Dashboard.jpeg" alt="Driver Dashboard" width="400">
 </p>
 
 ---
@@ -60,7 +60,7 @@ Students and staff can access transportation information and monitor buses, whil
 ### 📍 Passenger Dashboard
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Passenger_Dashboard.jpeg" alt="Passenger Dashboard" width="600">
+  <img src="https://raw.githubusercontent.com/rutujaaaa20/vahanas/main/Images/Passenger_Dashboard.jpeg" alt="Passenger Dashboard" width="400">
 </p>
 
 ---
